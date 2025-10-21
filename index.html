@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTROL VEHICULOS M.P v17.8.19</title>
+    <!-- Bibliotecas para exportar a Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <!-- Enlaces a CSS y JS -->
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<div class="app-container">
+    <div class="app-header">
+        <div class="header-top">
+            <h1>CONTROL VEHICULOS M.P v17.8.19</h1>
+            <button class="add-vehicle-btn" onclick="openModal()" aria-label="Agregar nuevo vehículo">+ Agregar (Alt+N)</button>
+        </div>
+        <div class="view-nav" role="navigation">
+            <button class="view-btn active" onclick="showView('live-view')" aria-label="Ver operación en vivo (Kanban)">Operación en Vivo (Kanban)</button>
+            <button class="view-btn" onclick="showView('log-sheet-view')" aria-label="Ver registro histórico (Tabla)">Registro Histórico (Tabla)</button>
+        </div>
+    </div>
+
+    <div id="live-view" class="view-container active" aria-live="polite"><div class="board"></div></div>
+    <div id="log-sheet-view" class="view-container" aria-live="polite">
+        <div class="filter-container">
+            <input type="text" id="filterPlaca" placeholder="Filtrar Placa..." aria-label="Filtrar por placa">
+            <input type="text" id="filterProveedor" placeholder="Filtrar Proveedor..." aria-label="Filtrar por proveedor">
+            <input type="text" id="filterOC" placeholder="Filtrar Orden Compra..." aria-label="Filtrar por orden de compra">
+            <input type="text" id="filterTiquete" placeholder="Filtrar Tiquete..." aria-label="Filtrar por tiquete">
+            <select id="filterEstado" aria-label="Filtrar por estado"><option value="">Todos los Estados</option></select>
+        </div>
+        <div class="export-container">
+            <button class="export-btn" onclick="exportToExcel()" aria-label="Descargar Registro Histórico como Excel">📊 Descargar Excel</button>
+        </div>
+        <div id="log-table-container"></div>
+    </div>
+    
+    <div class="modal-overlay" id="vehicleModal" role="dialog" aria-labelledby="modalTitle"><div class="modal-content"><h2 id="modalTitle"></h2><form id="vehicleForm" onsubmit="handleFormSubmit(event)"></form></div></div>
+    <div class="modal-overlay" id="statusModal" role="dialog" aria-labelledby="statusModalTitle"><div class="modal-content"><h2 id="statusModalTitle">Cambio Rápido de Estado</h2><form id="statusForm" onsubmit="handleStatusUpdate(event)"></form></div></div>
+    <div class="modal-overlay" id="unloadingModal" role="dialog" aria-labelledby="unloadingModalTitle"><div class="modal-content"><h2 id="unloadingModalTitle">Datos de Descargue</h2><form id="unloadingForm" onsubmit="handleUnloadingSubmit(event)"></form></div></div>
+    <div class="modal-overlay" id="commentsModal" role="dialog" aria-labelledby="commentsModalTitle"><div class="modal-content"><h2 id="commentsModalTitle">Comentarios</h2><form id="commentsForm" onsubmit="handleCommentsSubmit(event)"></form></div></div>
+    <div class="loading-spinner" id="renderSpinner">Cargando...</div>
+</div>
+</body>
+</html>
